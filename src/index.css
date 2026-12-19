@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Accessible high-visibility focus rings for keyboard navigation */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-indigo-600;
+  }
+}
+
+/* Custom crisp range slider styling */
+input[type='range'].dmh-slider {
+  @apply h-2 w-full cursor-pointer appearance-none rounded-full bg-slate-200 accent-indigo-600;
+}
+
+input[type='range'].dmh-slider-teal {
+  @apply h-2 w-full cursor-pointer appearance-none rounded-full bg-slate-200 accent-teal-600;
+}
+
+/* Clean print / PDF export styles */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  header {
+    position: static !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+  }
+
+  .shadow-sm,
+  .shadow-md,
+  .shadow-lg {
+    box-shadow: none !important;
+  }
+}
